@@ -1,0 +1,10 @@
+{
+  "name": "museum",
+  "version": "1.0.0",
+  "type": "module",
+  "dependencies": {
+    "@openrouter/agent": "^0.7.2",
+    "@openrouter/sdk": "^0.13.7",
+    "zod": "^4.4.3"
+  }
+}
