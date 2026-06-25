@@ -646,12 +646,12 @@ document.addEventListener('keydown', (e) => {
 document.addEventListener('DOMContentLoaded', () => {
     // Simulate loading steps
     const steps = [
+        initHeroAnimation,
+        initParticles,
         renderMuseumCards,
         renderMuseumTabs,
         renderArtifactGrid,
         initReveal,
-        initParticles,
-        initHeroAnimation,
         initShowcase,
         initFramesViewer,
         initParallax,

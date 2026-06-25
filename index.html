@@ -18,8 +18,9 @@
         .loader-bar-inner{height:100%;width:0%;background:linear-gradient(90deg,var(--gold-dark),var(--gold),var(--gold-light));transition:width 0.3s ease}
         .loader-pct{margin-top:15px;font-size:0.7rem;letter-spacing:4px;color:var(--text-dim)}
         @keyframes pulse{0%,100%{opacity:0.6}50%{opacity:1}}
-        #hero-canvas{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none}
-        #particles-canvas{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none}
+        #particles-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+        #hero-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
+        .hero::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at center,rgba(8,8,12,0.3) 0%,rgba(4,4,6,0.85) 80%),linear-gradient(to bottom,rgba(8,8,12,0.2),var(--darker));z-index:0;pointer-events:none}
         nav{position:fixed;top:0;left:0;width:100%;padding:20px 60px;display:flex;justify-content:space-between;align-items:center;z-index:1000;background:linear-gradient(to bottom,rgba(4,4,6,0.95),transparent);transition:all 0.5s ease}
         nav.scrolled{padding:12px 60px;background:rgba(4,4,6,0.97);border-bottom:1px solid var(--glass-border);backdrop-filter:blur(20px)}
         .nav-logo{font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:900;color:var(--gold);letter-spacing:8px;text-decoration:none}
@@ -35,8 +36,9 @@
         .section-heading i{color:var(--gold);font-style:italic}
         .section-desc{font-size:0.95rem;color:var(--text-dim);line-height:1.9;max-width:550px}
         .hero{height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;position:relative;overflow:hidden}
-        .hero::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at center,rgba(8,8,12,0.3) 0%,rgba(4,4,6,0.85) 80%),linear-gradient(to bottom,rgba(8,8,12,0.2),var(--darker));z-index:1;pointer-events:none}
-        .hero-inner{max-width:900px;padding:0 30px;position:relative;z-index:2}
+        .hero::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at center,rgba(8,8,12,0.3) 0%,rgba(4,4,6,0.85) 80%),linear-gradient(to bottom,rgba(8,8,12,0.2),var(--darker));z-index:2;pointer-events:none}
+        .hero-inner{max-width:900px;padding:0 30px;position:relative;z-index:3}
+        .scroll-hint{position:absolute;bottom:35px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;animation:fadeUp 1s ease 2s both;z-index:3}
         .hero-badge{display:inline-block;padding:8px 24px;border:1px solid var(--glass-border);font-size:0.65rem;letter-spacing:5px;text-transform:uppercase;color:var(--gold);margin-bottom:30px;animation:fadeUp 1s ease 0.3s both}
         .hero-title{font-family:'Playfair Display',serif;font-size:clamp(3rem,8vw,8rem);font-weight:900;line-height:0.95;margin-bottom:30px}
         .hero-title .line{display:block;overflow:hidden}
@@ -201,10 +203,11 @@
 </head>
 <body>
     <div id="loader"><div class="loader-logo">OWL MUSEUM</div><div class="loader-bar-outer"><div class="loader-bar-inner" id="loaderBar"></div></div><div class="loader-pct" id="loaderPct">0%</div></div>
-    <canvas id="particles-canvas"></canvas>
-    <canvas id="hero-canvas"></canvas>
     <nav id="navbar"><a href="#home" class="nav-logo">OWL</a><ul class="nav-links" id="navLinks"><li><a href="#home">Home</a></li><li><a href="#museums">Museums</a></li><li><a href="#artifacts">Artifacts</a></li><li><a href="#hall">3D Hall</a></li><li><a href="#showcase">Showcase</a></li><li><a href="#timeline">Timeline</a></li><li><a href="#visit">Visit</a></li></ul><div class="menu-btn" id="menuBtn"><span></span><span></span><span></span></div></nav>
-    <section class="hero" id="home"><div class="hero-inner"><div class="hero-badge">World's Premier Virtual Museum</div><h1 class="hero-title"><span class="line"><span>Explore the</span></span><span class="line"><span class="gold">World's Greatest</span></span><span class="line"><span>Artifacts</span></span></h1><p class="hero-sub">Immerse yourself in a breathtaking 3D museum experience. Discover treasures from the Louvre, British Museum, and the world's top 10 museums — all in stunning detail.</p><div class="hero-btns"><a href="#artifacts" class="btn btn-fill">Explore Artifacts</a><a href="#hall" class="btn">Virtual Tour</a></div></div><div class="scroll-hint"><span>Scroll</span><div class="scroll-line"></div></div></section>
+    <section class="hero" id="home">
+        <canvas id="particles-canvas"></canvas>
+        <canvas id="hero-canvas"></canvas>
+        <div class="hero-inner"><div class="hero-badge">World's Premier Virtual Museum</div><h1 class="hero-title"><span class="line"><span>Explore the</span></span><span class="line"><span class="gold">World's Greatest</span></span><span class="line"><span>Artifacts</span></span></h1><p class="hero-sub">Immerse yourself in a breathtaking 3D museum experience. Discover treasures from the Louvre, British Museum, and the world's top 10 museums — all in stunning detail.</p><div class="hero-btns"><a href="#artifacts" class="btn btn-fill">Explore Artifacts</a><a href="#hall" class="btn">Virtual Tour</a></div></div><div class="scroll-hint"><span>Scroll</span><div class="scroll-line"></div></div></section>
     <section class="museums-section" id="museums"><div class="museums-header"><span class="section-label reveal">World-Class Institutions</span><h2 class="section-heading reveal">Top 10 <i>Museums</i></h2><p class="section-desc reveal" style="margin:15px auto 0;text-align:center">Explore the most prestigious museums on Earth and their legendary collections.</p></div><div class="museum-cards" id="museumCards"></div></section>
     <section class="museum-selector" id="artifacts"><div class="selector-header"><span class="section-label reveal">Curated Collection</span><h2 class="section-heading reveal">Museum <i>Artifacts</i></h2><p class="section-desc reveal" style="margin:15px auto 0;text-align:center">Every artifact is rendered in interactive 3D. Click to explore details.</p></div><div class="museum-tabs reveal" id="museumTabs"></div><div class="artifacts-grid" id="artifactsGrid"></div></section>
     <section class="hall-section" id="hall"><div class="hall-header"><span class="section-label reveal">Immersive Space</span><h2 class="section-heading reveal">The Grand <i>Hall</i></h2><p class="section-desc reveal" style="margin:15px auto 0;text-align:center">A CSS 3D-rendered museum hall with floating artifacts and dynamic lighting.</p></div><div class="hall-scene"><div class="hall-room" id="hallRoom"><div class="hall-face hall-floor"></div><div class="hall-face hall-back"></div><div class="hall-face hall-left"></div><div class="hall-face hall-right"></div><div class="hall-face hall-ceiling"></div><div class="pedestal-3d ped-1"><div class="ped-base"></div><div class="ped-col"></div><div class="ped-top-3d"></div><div class="ped-item">&#x1F3FA;</div><div class="spot-3d"></div></div><div class="pedestal-3d ped-2"><div class="ped-base"></div><div class="ped-col"></div><div class="ped-top-3d"></div><div class="ped-item">&#x1F5FF;</div><div class="spot-3d"></div></div><div class="pedestal-3d ped-3"><div class="ped-base"></div><div class="ped-col"></div><div class="ped-top-3d"></div><div class="ped-item">&#x1F451;</div><div class="spot-3d"></div></div></div></div></section>
